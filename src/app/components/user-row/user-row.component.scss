@@ -1,0 +1,68 @@
+/* The row is a grid whose columns are inherited from the table container via
+   the --table-cols custom property, so header and rows always line up. */
+:host {
+  display: grid;
+  grid-template-columns: var(--table-cols);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+:host(:hover) {
+  background: var(--color-surface-alt);
+}
+
+.cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cell--id {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell--email {
+  color: var(--color-text-muted);
+}
+
+.cell--actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+/* The edit form occupies the whole row width. */
+.user-row__editor {
+  grid-column: 1 / -1;
+}
+
+/* ------------------------- Mobile: card view ------------------------- */
+/* Below 640px the grid collapses: each row becomes a stacked card and every
+   cell shows its column label (from data-label) so the data stays readable. */
+@media (max-width: 640px) {
+  :host {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .cell:not(.cell--actions) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .cell[data-label]:not(.cell--actions)::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .cell--actions {
+    justify-content: flex-start;
+    padding-top: var(--space-2);
+  }
+}

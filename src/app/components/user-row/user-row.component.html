@@ -1,0 +1,37 @@
+@if (editing()) {
+  <!-- Edit mode: the row becomes the shared form, spanning all columns. -->
+  <div class="user-row__editor" role="cell">
+    <app-user-form
+      [user]="user()"
+      [emailTaken]="emailTaken()"
+      (save)="save.emit($event)"
+      (cancelled)="cancelEdit.emit()"
+    />
+  </div>
+} @else {
+  <!-- data-label drives the mobile card view (see scss): the label is shown
+       via ::before when the grid collapses to stacked cards. -->
+  <div class="cell cell--id" role="cell" data-label="ID">{{ user().id }}</div>
+  <div class="cell" role="cell" data-label="Имя">{{ user().name }}</div>
+  <div class="cell cell--email" role="cell" data-label="Email">{{ user().email }}</div>
+  <div class="cell cell--actions" role="cell">
+    <button
+      type="button"
+      class="btn-icon"
+      (click)="edit.emit(user())"
+      [attr.aria-label]="'Редактировать пользователя ' + user().name"
+      title="Редактировать"
+    >
+      ✎
+    </button>
+    <button
+      type="button"
+      class="btn-icon btn-icon--danger"
+      (click)="remove.emit(user())"
+      [attr.aria-label]="'Удалить пользователя ' + user().name"
+      title="Удалить"
+    >
+      🗑
+    </button>
+  </div>
+}

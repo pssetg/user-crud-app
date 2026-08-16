@@ -82,9 +82,7 @@ export class UsersStateService {
 
   /** Replaces the editable fields of an existing user (matched by id). */
   updateUser(id: number, draft: UserDraft): void {
-    this.usersSignal.update((users) =>
-      users.map((u) => (u.id === id ? { ...u, ...draft } : u)),
-    );
+    this.usersSignal.update((users) => users.map((u) => (u.id === id ? { ...u, ...draft } : u)));
   }
 
   /**

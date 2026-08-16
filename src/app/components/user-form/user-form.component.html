@@ -1,0 +1,46 @@
+<!-- Enter submits natively; Escape cancels (inline-edit keyboard UX). -->
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  (keydown.escape)="cancelled.emit()"
+  class="user-form"
+>
+  <div class="field">
+    <label class="field__label" [attr.for]="'user-name'">Имя</label>
+    <input
+      appAutofocus
+      id="user-name"
+      type="text"
+      class="input"
+      formControlName="name"
+      autocomplete="off"
+      [class.input--invalid]="errorFor('name')"
+      [attr.aria-invalid]="!!errorFor('name')"
+      [attr.aria-describedby]="errorFor('name') ? 'user-name-error' : null"
+    />
+    <p id="user-name-error" class="field__error" role="alert">{{ errorFor('name') }}</p>
+  </div>
+
+  <div class="field">
+    <label class="field__label" [attr.for]="'user-email'">Email</label>
+    <input
+      id="user-email"
+      type="email"
+      class="input"
+      formControlName="email"
+      autocomplete="off"
+      [class.input--invalid]="errorFor('email')"
+      [attr.aria-invalid]="!!errorFor('email')"
+      [attr.aria-describedby]="errorFor('email') ? 'user-email-error' : null"
+    />
+    <p id="user-email-error" class="field__error" role="alert">{{ errorFor('email') }}</p>
+  </div>
+
+  <div class="user-form__actions">
+    <button type="button" class="btn btn--ghost" (click)="cancelled.emit()">Отмена</button>
+    <!-- Save stays disabled until the form is valid (task requirement). -->
+    <button type="submit" class="btn btn--primary" [disabled]="form.invalid">
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>

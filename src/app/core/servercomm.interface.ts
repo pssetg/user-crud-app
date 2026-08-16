@@ -10,6 +10,9 @@
  * `Response` (from `fetch`). We keep the name because the task specification
  * asks for it; the two never appear together in the same file.
  */
+// An empty marker interface is exactly the intent here: it carries no members
+// and exists only to constrain the generic `TRes` in `LoadData`.
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface Response {}
 
 /**

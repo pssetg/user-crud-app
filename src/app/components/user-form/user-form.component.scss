@@ -1,0 +1,26 @@
+.user-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.user-form .field {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.user-form__actions {
+  display: flex;
+  gap: var(--space-2);
+  /* Align the buttons with the input row, not the error line below it. */
+  padding-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .user-form__actions {
+    flex-basis: 100%;
+    padding-top: 0;
+    justify-content: flex-end;
+  }
+}

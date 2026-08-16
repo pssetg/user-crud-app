@@ -1,0 +1,21 @@
+<!-- The host element is the backdrop (see component host bindings); this is the
+     dialog panel. Backdrop click / Escape / focus-trap are handled in TS. -->
+<div
+  class="dialog"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="confirm-dialog-title"
+  aria-describedby="confirm-dialog-message"
+>
+  <h2 id="confirm-dialog-title" class="dialog__title">{{ title() }}</h2>
+  <p id="confirm-dialog-message" class="dialog__message">{{ message() }}</p>
+
+  <div class="dialog__actions">
+    <button type="button" class="btn btn--ghost" (click)="cancelled.emit()">
+      {{ cancelLabel() }}
+    </button>
+    <button type="button" class="btn btn--danger" (click)="confirm.emit()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</div>

@@ -1,1 +1,195 @@
-/* You can add global styles to this file, and also import other style files */
+/* ------------------------------------------------------------------ *
+ * Global styles: design tokens, resets and shared building blocks
+ * (buttons, inputs). Component-specific layout lives in each component's
+ * scoped .scss. Button/input classes must be global so every component
+ * can reuse them without duplicating styles.
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* Light theme tokens */
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f9fafb;
+  --color-border: #e2e6ec;
+  --color-text: #1c2430;
+  --color-text-muted: #6b7684;
+  --color-primary: #2f6fed;
+  --color-primary-contrast: #ffffff;
+  --color-danger: #d64545;
+  --color-danger-contrast: #ffffff;
+  --color-success: #2f9e6b;
+  --color-focus: #2f6fed;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --shadow: 0 4px 16px rgba(20, 30, 50, 0.08);
+  --shadow-lg: 0 12px 40px rgba(20, 30, 50, 0.22);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Respect the OS/browser dark-mode preference. Tokens are redefined; nothing
+   below hard-codes a color, so the whole UI flips with these variables. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #12161c;
+    --color-surface: #1b2129;
+    --color-surface-alt: #222a34;
+    --color-border: #2f3945;
+    --color-text: #e7ecf2;
+    --color-text-muted: #9aa6b4;
+    --color-primary: #4d84f5;
+    --color-primary-contrast: #ffffff;
+    --color-danger: #e06060;
+    --color-success: #47b585;
+    --color-focus: #6ea0ff;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Consistent, visible keyboard focus everywhere (accessibility). */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ----------------------------- Buttons ----------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: var(--color-danger-contrast);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-alt);
+}
+
+/* Small square icon button (Edit/Delete in a row). */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.15s ease;
+}
+
+.btn-icon:hover {
+  background: var(--color-surface-alt);
+}
+
+.btn-icon--danger:hover {
+  background: color-mix(in srgb, var(--color-danger) 15%, transparent);
+  color: var(--color-danger);
+}
+
+/* --------------------------- Form fields --------------------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.input--invalid {
+  border-color: var(--color-danger);
+}
+
+.field__error {
+  font-size: 12px;
+  color: var(--color-danger);
+  min-height: 16px;
+}
+
+/* Visually hidden but available to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
