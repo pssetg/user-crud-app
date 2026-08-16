@@ -61,7 +61,7 @@ export class UsersStateService {
     } catch {
       // We deliberately swallow the raw error and present a user-facing message;
       // the Retry button simply calls this method again.
-      this.errorSignal.set('Не удалось загрузить пользователей. Попробуйте ещё раз.');
+      this.errorSignal.set('Failed to load users. Please try again.');
     } finally {
       this.loadingSignal.set(false);
     }

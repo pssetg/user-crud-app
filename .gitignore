@@ -48,3 +48,5 @@ angular-test-task-tz.md
 
 # Claude Code local launch config
 .claude/
+
+.vercel

@@ -38,10 +38,10 @@ import {
   },
 })
 export class ConfirmDialogComponent {
-  readonly title = input<string>('Подтверждение');
-  readonly message = input<string>('Вы уверены?');
-  readonly confirmLabel = input<string>('Подтвердить');
-  readonly cancelLabel = input<string>('Отмена');
+  readonly title = input<string>('Confirmation');
+  readonly message = input<string>('Are you sure?');
+  readonly confirmLabel = input<string>('Confirm');
+  readonly cancelLabel = input<string>('Cancel');
 
   readonly confirm = output<void>();
   /** Named `cancelled` (not `cancel`) because `cancel` is a native DOM event. */

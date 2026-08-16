@@ -1,19 +1,19 @@
 <section class="page">
   <header class="page__header">
     <div class="page__titles">
-      <h1 class="page__title">Пользователи</h1>
+      <h1 class="page__title">Users</h1>
       <!-- Live count, derived from a computed signal. -->
       <span class="badge" aria-live="polite">{{ userCount() }}</span>
     </div>
 
     <div class="toolbar">
       <div class="search">
-        <label class="sr-only" for="user-search">Поиск по имени или email</label>
+        <label class="sr-only" for="user-search">Search by name or email</label>
         <input
           id="user-search"
           type="search"
           class="input search__input"
-          placeholder="Поиск по имени или email…"
+          placeholder="Search by name or email…"
           [value]="rawSearch()"
           (input)="onSearchInput($any($event.target).value)"
         />
@@ -22,7 +22,7 @@
             type="button"
             class="search__clear"
             (click)="clearSearch()"
-            aria-label="Очистить поиск"
+            aria-label="Clear search"
           >
             ✕
           </button>
@@ -30,7 +30,7 @@
       </div>
 
       <button type="button" class="btn btn--primary" (click)="toggleAdd()">
-        {{ adding() ? 'Закрыть' : '+ Добавить' }}
+        {{ adding() ? 'Close' : '+ Add' }}
       </button>
     </div>
   </header>
@@ -42,16 +42,16 @@
       [checked]="simulateError()"
       (change)="toggleSimulateError($any($event.target).checked)"
     />
-    Симулировать ошибку загрузки (демо)
+    Simulate load error (demo)
   </label>
 
   <!-- Add form appears above the list. -->
   @if (adding()) {
     <div class="add-panel">
-      <h2 class="add-panel__title">Новый пользователь</h2>
+      <h2 class="add-panel__title">New user</h2>
       <app-user-form
         [emailTaken]="isEmailTakenForNew"
-        submitLabel="Добавить"
+        submitLabel="Add"
         (save)="onAddSave($event)"
         (cancelled)="onAddCancel()"
       />
@@ -62,7 +62,7 @@
   @if (loading()) {
     <!-- Skeleton placeholder while loading. -->
     <div class="card state" aria-busy="true" aria-live="polite">
-      <p class="sr-only">Загрузка пользователей…</p>
+      <p class="sr-only">Loading users…</p>
       @for (row of [1, 2, 3, 4, 5]; track row) {
         <div class="skeleton-row">
           <span class="skeleton skeleton--sm"></span>
@@ -74,17 +74,17 @@
   } @else if (error()) {
     <div class="card state state--error" role="alert">
       <p class="state__message">{{ error() }}</p>
-      <button type="button" class="btn btn--primary" (click)="reload()">Повторить</button>
+      <button type="button" class="btn btn--primary" (click)="reload()">Retry</button>
     </div>
   } @else {
-    <div class="card users-table" role="table" aria-label="Список пользователей">
+    <div class="card users-table" role="table" aria-label="Users list">
       <!-- Header row: Name/Email are buttons so the whole header is clickable
            for sorting; aria-sort exposes the current order to screen readers. -->
       <div class="table-header" role="row">
         <div class="th th--id" role="columnheader">ID</div>
         <div class="th" role="columnheader" [attr.aria-sort]="ariaSort('name')">
           <button type="button" class="th__sort" (click)="sortBy('name')">
-            Имя <span class="th__arrow">{{ sortIndicator('name') }}</span>
+            Name <span class="th__arrow">{{ sortIndicator('name') }}</span>
           </button>
         </div>
         <div class="th" role="columnheader" [attr.aria-sort]="ariaSort('email')">
@@ -93,7 +93,7 @@
           </button>
         </div>
         <div class="th th--actions" role="columnheader">
-          <span class="sr-only">Действия</span>
+          <span class="sr-only">Actions</span>
         </div>
       </div>
 
@@ -110,12 +110,12 @@
       } @empty {
         <div class="state state--empty">
           @if (noSearchMatches()) {
-            <p class="state__message">Ничего не найдено по запросу «{{ rawSearch() }}».</p>
+            <p class="state__message">No results for “{{ rawSearch() }}”.</p>
             <button type="button" class="btn btn--ghost" (click)="clearSearch()">
-              Сбросить поиск
+              Reset search
             </button>
           } @else {
-            <p class="state__message">Нет пользователей. Добавьте первого.</p>
+            <p class="state__message">No users yet. Add the first one.</p>
           }
         </div>
       }
@@ -125,9 +125,9 @@
   <!-- ===================== Delete confirmation ===================== -->
   @if (userToDelete(); as target) {
     <app-confirm-dialog
-      title="Удалить пользователя?"
-      [message]="'Пользователь «' + target.name + '» будет удалён. Действие можно отменить.'"
-      confirmLabel="Удалить"
+      title="Delete user?"
+      [message]="'User “' + target.name + '” will be deleted. You can undo this.'"
+      confirmLabel="Delete"
       (confirm)="confirmDelete()"
       (cancelled)="cancelDelete()"
     />
@@ -136,8 +136,8 @@
   <!-- ===================== Undo snackbar ===================== -->
   @if (pendingDeletion(); as deleted) {
     <div class="snackbar" role="status">
-      <span>Пользователь «{{ deleted.name }}» удалён.</span>
-      <button type="button" class="snackbar__action" (click)="undoDelete()">Отменить</button>
+      <span>User “{{ deleted.name }}” deleted.</span>
+      <button type="button" class="snackbar__action" (click)="undoDelete()">Undo</button>
     </div>
   }
 </section>

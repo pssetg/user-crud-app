@@ -44,7 +44,7 @@ describe('UserFormComponent', () => {
     email.markAsTouched();
 
     expect(email.hasError('emailTaken')).toBe(true);
-    expect(component.errorFor('email')).toBe('Такой email уже используется');
+    expect(component.errorFor('email')).toBe('This email is already in use');
   });
 
   it('emits a trimmed draft when the form is valid', () => {

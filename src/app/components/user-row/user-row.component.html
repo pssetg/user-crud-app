@@ -12,15 +12,15 @@
   <!-- data-label drives the mobile card view (see scss): the label is shown
        via ::before when the grid collapses to stacked cards. -->
   <div class="cell cell--id" role="cell" data-label="ID">{{ user().id }}</div>
-  <div class="cell" role="cell" data-label="Имя">{{ user().name }}</div>
+  <div class="cell" role="cell" data-label="Name">{{ user().name }}</div>
   <div class="cell cell--email" role="cell" data-label="Email">{{ user().email }}</div>
   <div class="cell cell--actions" role="cell">
     <button
       type="button"
       class="btn-icon"
       (click)="edit.emit(user())"
-      [attr.aria-label]="'Редактировать пользователя ' + user().name"
-      title="Редактировать"
+      [attr.aria-label]="'Edit user ' + user().name"
+      title="Edit"
     >
       ✎
     </button>
@@ -28,8 +28,8 @@
       type="button"
       class="btn-icon btn-icon--danger"
       (click)="remove.emit(user())"
-      [attr.aria-label]="'Удалить пользователя ' + user().name"
-      title="Удалить"
+      [attr.aria-label]="'Delete user ' + user().name"
+      title="Delete"
     >
       🗑
     </button>

@@ -27,7 +27,7 @@ export class UserFormComponent {
   readonly user = input<User | null>(null);
   /** Uniqueness check injected by the parent (already scoped to exclude self). */
   readonly emailTaken = input<EmailTakenFn>(() => false);
-  readonly submitLabel = input<string>('Сохранить');
+  readonly submitLabel = input<string>('Save');
 
   readonly save = output<UserDraft>();
   /** Named `cancelled` (not `cancel`) because `cancel` is a native DOM event. */
@@ -82,16 +82,16 @@ export class UserFormComponent {
     }
     const errors = control.errors ?? {};
     if (errors['required']) {
-      return controlName === 'name' ? 'Имя обязательно' : 'Email обязателен';
+      return controlName === 'name' ? 'Name is required' : 'Email is required';
     }
     if (errors['maxlength']) {
-      return 'Не длиннее 50 символов';
+      return 'No longer than 50 characters';
     }
     if (errors['email']) {
-      return 'Некорректный формат email';
+      return 'Invalid email format';
     }
     if (errors['emailTaken']) {
-      return 'Такой email уже используется';
+      return 'This email is already in use';
     }
     return '';
   }

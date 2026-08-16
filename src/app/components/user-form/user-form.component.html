@@ -6,7 +6,7 @@
   class="user-form"
 >
   <div class="field">
-    <label class="field__label" [attr.for]="'user-name'">Имя</label>
+    <label class="field__label" [attr.for]="'user-name'">Name</label>
     <input
       appAutofocus
       id="user-name"
@@ -37,7 +37,7 @@
   </div>
 
   <div class="user-form__actions">
-    <button type="button" class="btn btn--ghost" (click)="cancelled.emit()">Отмена</button>
+    <button type="button" class="btn btn--ghost" (click)="cancelled.emit()">Cancel</button>
     <!-- Save stays disabled until the form is valid (task requirement). -->
     <button type="submit" class="btn btn--primary" [disabled]="form.invalid">
       {{ submitLabel() }}
