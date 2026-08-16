@@ -1,115 +1,119 @@
 # User CRUD App
 
-Небольшое production-quality Angular-приложение для управления списком пользователей
-(создание, редактирование, удаление) с поиском, сортировкой и обработкой всех состояний
-загрузки. Данные приходят через generic-интерфейс «сервера» и внедряются через Angular DI
-(Injection Token) — реальный backend подключается заменой одной строки.
+A small production-quality Angular app for managing a list of users (create, edit,
+delete) with search, sorting, and full loading-state handling. Data flows through a
+generic "server" interface and is injected via Angular DI (an Injection Token) — a
+real backend can be plugged in by changing a single line.
 
-## Стек
+**Live demo:** https://user-crud-app-blush.vercel.app
 
-- **Angular 22** (standalone-компоненты, без NgModule), **zoneless** change detection
+## Stack
+
+- **Angular 22** (standalone components, no NgModule), **zoneless** change detection
 - **TypeScript** (strict mode, 0 `any`)
-- **Angular Signals** (`signal` / `computed`) для состояния — не RxJS
-- **Angular Reactive Forms** для валидации
-- Кастомный адаптивный UI без сторонних UI-библиотек
-- **ESLint** + **Prettier** (проходят без warning'ов)
-- Тесты на **Vitest** (встроенный `@angular/build:unit-test`)
+- **Angular Signals** (`signal` / `computed`) for state — not RxJS
+- **Angular Reactive Forms** for validation
+- Custom responsive UI with no third-party UI libraries
+- **ESLint** + **Prettier** (pass with no warnings)
+- Tests on **Vitest** (the built-in `@angular/build:unit-test` runner)
 
-> Примечание по версии: ТЗ требует «Angular 18+»; проект собран на актуальной на момент
-> разработки версии **22**. Отличия от эпохи Angular 18, о которых стоит знать проверяющему:
-> Angular 20+ по умолчанию **zoneless** (нет `zone.js`) и использует Vitest вместо Karma.
-> Имена файлов намеренно оставлены в «классическом» стиле (`*.service.ts`, `*.component.ts`),
-> как в структуре из ТЗ, хотя CLI 22 по умолчанию генерирует их без суффиксов.
+> Version note: the brief asks for "Angular 18+"; this project is built on the version
+> current at development time, **22**. Differences from the Angular 18 era worth knowing:
+> Angular 20+ is **zoneless** by default (no `zone.js`) and uses Vitest instead of Karma.
+> File names are intentionally kept in the "classic" style (`*.service.ts`,
+> `*.component.ts`), matching the structure in the brief, even though CLI 22 generates
+> them without suffixes by default.
 
-## Запуск
+## Run
 
 ```bash
 npm install
 npm start          # ng serve → http://localhost:4200
 ```
 
-Production-сборка:
+Production build:
 
 ```bash
-npm run build      # результат в dist/user-crud-app/browser
+npm run build      # output in dist/user-crud-app/browser
 ```
 
-## Тесты, линт, формат
+## Tests, lint, format
 
 ```bash
-npm test               # Vitest (watch); один прогон: npm test -- --watch=false
+npm test               # Vitest (watch); single run: npm test -- --watch=false
 npm run lint           # ESLint (ng lint)
-npm run format:check   # проверка форматирования Prettier
-npm run format         # автоформатирование
+npm run format:check   # Prettier formatting check
+npm run format         # auto-format
 ```
 
-Покрыто тестами:
+Test coverage:
 
-- `UsersStateService` — загрузка (success/error), `addUser`/`updateUser`, `isEmailTaken`
-  (регистронезависимость, исключение текущего пользователя), optimistic-delete + Undo,
-  финализация по таймеру.
-- `UserFormComponent` — невалидный email блокирует Save, дубликат email даёт понятную ошибку,
-  валидная форма эмитит очищенный (trim) draft.
+- `UsersStateService` — load (success/error), `addUser`/`updateUser`, `isEmailTaken`
+  (case-insensitive, excluding the current user), optimistic delete + Undo, timer-based
+  finalization, and a regression test ensuring ids are never reused across delete/undo.
+- `UserFormComponent` — an invalid email blocks Save, a duplicate email shows a clear
+  error, a whitespace-only name is rejected, and a valid form emits a trimmed draft.
 
-## Возможности
+## Features
 
-- Таблица пользователей (ID, Имя, Email, действия) с `@for` + `track user.id`
-- **Inline-редактирование**: клик Edit → строка превращается в форму (Enter — сохранить,
-  Esc — отмена, автофокус на первом поле)
-- **Добавление** через ту же форму над списком
-- **Удаление** через кастомный доступный диалог подтверждения (focus-trap, Esc) +
-  **Undo-снекбар на 3 секунды** (optimistic update)
-- **Поиск** по имени/email с debounce 300 мс
-- **Сортировка** по клику на заголовок Имя/Email (с `aria-sort`)
-- Состояния **Loading** (скелетон), **Error** (сообщение + Retry), **Empty**
-  (пусто / «ничего не найдено»)
-- Валидация: `name` — required + maxLength(50); `email` — required + формат + уникальность
-- Доступность: `aria-label` на иконочных кнопках, связка `label/for`, focus-trap в диалоге
-- Адаптивность: на мобильном таблица превращается в карточки (CSS media query)
-- Демо-переключатель «Симулировать ошибку загрузки» — чтобы увидеть Error-состояние
-  (показывается только в dev-сборке, `isDevMode()`; в production-билде скрыт)
+- Users table (ID, Name, Email, actions) with `@for` + `track user.id`
+- **Inline editing**: click Edit → the row becomes a form (Enter to save, Esc to cancel,
+  autofocus on the first field)
+- **Add** via the same form above the list
+- **Delete** via a custom accessible confirmation dialog (focus trap, Esc) +
+  a **3-second Undo snackbar** (optimistic update)
+- **Search** by name/email with a 300 ms debounce
+- **Sorting** by clicking the Name/Email column header (with `aria-sort`)
+- **Loading** (skeleton), **Error** (message + Retry), and **Empty**
+  (empty / "no results") states
+- Validation: `name` — required + maxLength(50); `email` — required + format + uniqueness
+- Accessibility: `aria-label` on icon buttons, `label/for` association, focus trap in the dialog
+- Responsive: on mobile the table collapses into cards (CSS media query)
+- A demo "Simulate load error" toggle to preview the Error state
+  (shown only in dev builds via `isDevMode()`; hidden in the production build)
 
-## Архитектурные решения
+## Architecture decisions
 
-### Зачем Injection Token (`SERVERCOMM_TOKEN`)
+### Why an Injection Token (`SERVERCOMM_TOKEN`)
 
-Мы внедряем зависимость **по интерфейсу** (`Servercomm`), а не по конкретному классу.
-Интерфейсы TypeScript стираются при компиляции, поэтому Angular DI не может найти их в рантайме
-по имени. `InjectionToken` — это реальный рантайм-объект, играющий роль идентификатора.
-Бонус: переход mock → реальный API — это одна строка в
-[`app.config.ts`](src/app/app.config.ts) (`useExisting`/`useClass`), компоненты не трогаем.
+We inject the dependency **by interface** (`Servercomm`), not by a concrete class.
+TypeScript interfaces are erased at compile time, so Angular DI has nothing to resolve
+them by at runtime. An `InjectionToken` is a real runtime object that acts as that
+identifier. Bonus: switching mock → real API is a single line in
+[`app.config.ts`](src/app/app.config.ts) (`useExisting`/`useClass`) — components stay untouched.
 
-### Зачем отдельный Repository-слой
+### Why a separate Repository layer
 
-[`UsersRepositoryService`](src/app/services/users-repository.service.ts) — единственное место,
-которое знает про `Servercomm` и про `UsersResponse`. State-сервис оперирует только `User[]`.
-Это Single Responsibility: изменится контракт транспорта — правки затронут только один файл.
+[`UsersRepositoryService`](src/app/services/users-repository.service.ts) is the only place
+that knows about `Servercomm` and `UsersResponse`. The state service works purely with
+`User[]`. That is Single Responsibility: if the transport contract changes, edits touch
+this one file only.
 
-### Зачем Signals вместо RxJS
+### Why Signals instead of RxJS
 
-Приложение zoneless, и сигналы напрямую интегрированы с change detection: чтение сигнала
-в шаблоне подписывает представление, а `.set()`/`.update()` перерисовывает ровно те view,
-которые его читают. Нет ручных подписок, `async`-пайпов и отписок. `computed` (например,
-`userCount`, отфильтрованный/отсортированный список) пересчитывается автоматически.
+The app is zoneless, and signals integrate directly with change detection: reading a
+signal in a template subscribes that view, and `.set()`/`.update()` re-renders exactly
+the views that read it. No manual subscriptions, `async` pipes, or teardown. `computed`
+values (e.g. `userCount`, the filtered/sorted list) recalculate automatically.
 
 ### Generic `LoadData<TRes extends Response>()`
 
-[`servercomm.interface.ts`](src/app/core/servercomm.interface.ts) описывает загрузку данных
-как generic-метод, ограниченный маркерным интерфейсом `Response`. Это даёт типобезопасность:
-метод может вернуть только объявленные типы ответов. В mock-реализации приведение идёт через
-`unknown` (компилятор не может доказать соответствие произвольному `TRes`) — в реальном сервере
-этот cast заменяется валидацией/парсингом ответа (например, zod-схемой).
+[`servercomm.interface.ts`](src/app/core/servercomm.interface.ts) describes data loading as
+a generic method constrained by the marker interface `Response`. This gives type safety:
+the method can only return declared response types. In the mock, the cast goes through
+`unknown` (the compiler cannot prove a match with an arbitrary `TRes`) — in a real server
+this cast would be replaced by runtime validation/parsing of the response (e.g. a zod schema).
 
-### Smart / Dumb компоненты
+### Smart / Dumb components
 
 - [`UsersListComponent`](src/app/components/users-list/users-list.component.ts) — smart:
-  держит состояние UI (что редактируется, поиск, сортировка), вызывает state-сервис.
+  holds the UI state (what is being edited, search, sort) and calls the state service.
 - [`UserRowComponent`](src/app/components/user-row/user-row.component.ts),
   [`UserFormComponent`](src/app/components/user-form/user-form.component.ts),
   [`ConfirmDialogComponent`](src/app/components/confirm-dialog/confirm-dialog.component.ts) —
-  dumb (`OnPush`, signal-inputs/outputs): только отображают и эмитят события.
+  dumb (`OnPush`, signal inputs/outputs): they only render and emit events.
 
-## Структура проекта
+## Project structure
 
 ```
 src/app/
@@ -120,36 +124,42 @@ src/app/
     user.model.ts             # User + UserDraft
     users-response.model.ts   # UsersResponse implements Response
   services/
-    mock-servercomm.service.ts    # мок с задержкой + simulateError
-    users-repository.service.ts   # единственный, кто знает про Servercomm
-    users-state.service.ts        # состояние на сигналах + CRUD + Undo
+    mock-servercomm.service.ts    # mock with delay + simulateError
+    users-repository.service.ts   # the only holder of Servercomm knowledge
+    users-state.service.ts        # signal-based state + CRUD + Undo
   components/
-    users-list/               # smart-контейнер
-    user-row/                 # dumb-строка (+ inline-форма)
-    user-form/                # dumb-форма add/edit
-    confirm-dialog/           # dumb-диалог с focus-trap
+    users-list/               # smart container
+    user-row/                 # dumb row (+ inline form)
+    user-form/                # dumb add/edit form
+    confirm-dialog/           # dumb dialog with focus trap
   shared/
-    autofocus.directive.ts    # автофокус при входе в редактирование
-  app.component.ts            # тонкий root-shell
-  app.config.ts               # провайдер SERVERCOMM_TOKEN
+    autofocus.directive.ts    # autofocus when entering edit mode
+    validators.ts             # notBlank validator
+  app.component.ts            # thin root shell
+  app.config.ts               # SERVERCOMM_TOKEN provider
 ```
 
-## Деплой на Vercel
+## Deployment (Vercel)
 
-В корне уже есть [`vercel.json`](vercel.json) (build-команда, output-директория и SPA-rewrites).
+The repo already contains [`vercel.json`](vercel.json) (build command, output directory,
+and SPA rewrites). The Vercel project is connected to this GitHub repo, so **every push to
+`main` deploys automatically** — no manual step is required.
+
+Manual production deploy (if ever needed):
 
 ```bash
-npm install -g vercel   # если ещё не установлен
-vercel --prod           # первый запуск попросит логин через браузер (GitHub/email)
+npm install -g vercel   # if not already installed
+vercel --prod
 ```
 
-Output directory: `dist/user-crud-app/browser` (Angular 22 кладёт билд в подпапку `browser`).
+Output directory: `dist/user-crud-app/browser` (Angular 22 places the build in the
+`browser` subfolder).
 
-## Что можно добавить при расширении
+## Possible extensions
 
-- Реальный backend: новый `HttpServercommService implements Servercomm` + смена провайдера
-  в `app.config.ts` (остальной код не меняется)
-- Пагинация / серверные поиск и сортировка (перенести из `computed` в repository)
-- Роли и права доступа, guard'ы и роутинг
-- Персистентность правок (сейчас данные живут в памяти сессии)
-- e2e-тест (Playwright) на сценарий add → edit → delete
+- Real backend: a new `HttpServercommService implements Servercomm` + swapping the provider
+  in `app.config.ts` (the rest of the code stays the same)
+- Pagination / server-side search and sorting (move it out of `computed` into the repository)
+- Roles and permissions, guards, and routing
+- Persistence of edits (data currently lives in session memory)
+- An e2e test (Playwright) for the add → edit → delete scenario
