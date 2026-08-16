@@ -1,9 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  OnDestroy,
   OnInit,
   computed,
   inject,
+  isDevMode,
   signal,
 } from '@angular/core';
 import { User, UserDraft } from '../../models/user.model';
@@ -32,7 +34,7 @@ type SortDirection = 'asc' | 'desc';
   templateUrl: './users-list.component.html',
   styleUrl: './users-list.component.scss',
 })
-export class UsersListComponent implements OnInit {
+export class UsersListComponent implements OnInit, OnDestroy {
   private readonly state = inject(UsersStateService);
   /**
    * Injected only to drive the demo "simulate load error" toggle. Data itself
@@ -62,6 +64,16 @@ export class UsersListComponent implements OnInit {
   readonly sortDirection = signal<SortDirection>('asc');
 
   readonly simulateError = signal<boolean>(false);
+
+  /**
+   * The "simulate load error" control is a demo aid, so it is only shown in dev
+   * builds — a production build (`ng build`) drops it from the UI.
+   */
+  readonly showDemoControls = isDevMode();
+
+  /** Fixed placeholder rows for the loading skeleton (hoisted so the template
+   * doesn't allocate a new array on every change-detection pass). */
+  readonly skeletonRows = [1, 2, 3, 4, 5];
 
   /**
    * Users after filtering + sorting — a pure `computed`, so it recalculates
@@ -105,6 +117,11 @@ export class UsersListComponent implements OnInit {
 
   ngOnInit(): void {
     void this.state.loadUsers();
+  }
+
+  ngOnDestroy(): void {
+    // Avoid a dangling debounce timer firing after the component is gone.
+    clearTimeout(this.searchDebounce);
   }
 
   /** Retry / manual reload — respects the current simulate-error toggle. */

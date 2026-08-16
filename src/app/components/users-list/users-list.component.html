@@ -35,15 +35,17 @@
     </div>
   </header>
 
-  <!-- Demo-only control: lets a reviewer see the error state on demand. -->
-  <label class="demo-toggle">
-    <input
-      type="checkbox"
-      [checked]="simulateError()"
-      (change)="toggleSimulateError($any($event.target).checked)"
-    />
-    Simulate load error (demo)
-  </label>
+  <!-- Demo-only control (dev builds only): lets a reviewer see the error state. -->
+  @if (showDemoControls) {
+    <label class="demo-toggle">
+      <input
+        type="checkbox"
+        [checked]="simulateError()"
+        (change)="toggleSimulateError($any($event.target).checked)"
+      />
+      Simulate load error (demo)
+    </label>
+  }
 
   <!-- Add form appears above the list. -->
   @if (adding()) {
@@ -63,7 +65,7 @@
     <!-- Skeleton placeholder while loading. -->
     <div class="card state" aria-busy="true" aria-live="polite">
       <p class="sr-only">Loading users…</p>
-      @for (row of [1, 2, 3, 4, 5]; track row) {
+      @for (row of skeletonRows; track row) {
         <div class="skeleton-row">
           <span class="skeleton skeleton--sm"></span>
           <span class="skeleton"></span>

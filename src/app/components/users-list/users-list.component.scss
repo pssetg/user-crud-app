@@ -57,6 +57,13 @@
   padding-right: var(--space-6);
 }
 
+/* Hide the browser's native search "clear" (✕) so it doesn't duplicate our
+   custom clear button. */
+.search__input::-webkit-search-cancel-button {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
 .search__clear {
   position: absolute;
   top: 50%;

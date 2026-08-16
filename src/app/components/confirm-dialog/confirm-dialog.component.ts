@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  OnDestroy,
   afterNextRender,
   inject,
   input,
@@ -37,7 +38,7 @@ import {
     '(click)': 'onOverlayClick($event)',
   },
 })
-export class ConfirmDialogComponent {
+export class ConfirmDialogComponent implements OnDestroy {
   readonly title = input<string>('Confirmation');
   readonly message = input<string>('Are you sure?');
   readonly confirmLabel = input<string>('Confirm');
@@ -48,11 +49,24 @@ export class ConfirmDialogComponent {
   readonly cancelled = output<void>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Body `overflow` value captured on open, restored on close. */
+  private previousBodyOverflow: string | null = null;
 
   constructor() {
-    // Move focus into the dialog once it exists, so keyboard users land inside
-    // the modal instead of behind it.
-    afterNextRender(() => this.focusFirst());
+    afterNextRender(() => {
+      // Move focus into the dialog so keyboard users land inside the modal...
+      this.focusFirst();
+      // ...and lock background scroll while the modal is open.
+      this.previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  ngOnDestroy(): void {
+    // Restore background scrolling when the dialog closes.
+    if (this.previousBodyOverflow !== null) {
+      document.body.style.overflow = this.previousBodyOverflow;
+    }
   }
 
   /** Cancel only when the click is on the backdrop itself, not the panel. */
