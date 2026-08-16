@@ -45,3 +45,6 @@ Thumbs.db
 
 # Task spec (kept locally, not part of the deliverable)
 angular-test-task-tz.md
+
+# Claude Code local launch config
+.claude/
