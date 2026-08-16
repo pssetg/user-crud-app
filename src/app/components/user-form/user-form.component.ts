@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, output } fro
 import { FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { User, UserDraft } from '../../models/user.model';
 import { AutofocusDirective } from '../../shared/autofocus.directive';
+import { notBlank } from '../../shared/validators';
 
 /** Predicate the parent supplies to check email uniqueness against live state. */
 export type EmailTakenFn = (email: string) => boolean;
@@ -40,7 +41,7 @@ export class UserFormComponent {
    * template can show plain-language messages instead of Angular defaults.
    */
   readonly form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(50)]],
+    name: ['', [Validators.required, notBlank(), Validators.maxLength(50)]],
     email: [
       '',
       [Validators.required, Validators.email, (control) => this.uniqueEmail(control.value)],

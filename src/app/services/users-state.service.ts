@@ -33,6 +33,15 @@ export class UsersStateService {
   private readonly errorSignal = signal<string | null>(null);
   private readonly pendingDeletionSignal = signal<PendingDeletion | null>(null);
 
+  /**
+   * Monotonic id generator for session-created users. A running counter (rather
+   * than `max(current ids) + 1`) is essential for correctness: during the Undo
+   * window a deleted user is missing from the list, so a max-based id could
+   * reuse that user's id and collide with them once Undo restores the row.
+   * The counter never reuses a value, so ids stay unique across delete/undo/add.
+   */
+  private nextId = 1;
+
   // --- Read-only projections (public): consumers can read but not write, so
   //     the state can only ever change through the methods below. ---
   readonly users = this.usersSignal.asReadonly();
@@ -58,9 +67,14 @@ export class UsersStateService {
     try {
       const users = await this.repository.loadUsers();
       this.usersSignal.set(users);
+      // Seed the id counter above every id the server returned, so freshly
+      // added users never collide with loaded ones.
+      this.nextId = users.reduce((max, u) => Math.max(max, u.id), 0) + 1;
     } catch {
       // We deliberately swallow the raw error and present a user-facing message;
-      // the Retry button simply calls this method again.
+      // the Retry button simply calls this method again. Clear the list too, so
+      // the count badge doesn't show a stale number behind the error state.
+      this.usersSignal.set([]);
       this.errorSignal.set('Failed to load users. Please try again.');
     } finally {
       this.loadingSignal.set(false);
@@ -68,16 +82,14 @@ export class UsersStateService {
   }
 
   /**
-   * Adds a new user, assigning the next free id.
+   * Adds a new user, assigning the next id from the monotonic counter.
    *
-   * Ids are normally server-owned; since the mock has no persistence we derive
-   * the next id from the current max so it stays unique within the session.
+   * Ids are normally server-owned; since the mock has no persistence we mint
+   * them locally. See {@link nextId} for why a counter (not `max + 1`) is used.
    */
   addUser(draft: UserDraft): void {
-    this.usersSignal.update((users) => {
-      const nextId = users.reduce((max, u) => Math.max(max, u.id), 0) + 1;
-      return [...users, { id: nextId, ...draft }];
-    });
+    const id = this.nextId++;
+    this.usersSignal.update((users) => [...users, { id, ...draft }]);
   }
 
   /** Replaces the editable fields of an existing user (matched by id). */

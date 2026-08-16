@@ -38,6 +38,19 @@ describe('UserFormComponent', () => {
     expect(onSave).not.toHaveBeenCalled();
   });
 
+  it('rejects a whitespace-only name (would otherwise save as blank)', () => {
+    const onSave = vi.fn();
+    component.save.subscribe(onSave);
+
+    component.form.setValue({ name: '   ', email: 'bob@example.com' });
+    component.form.controls.name.markAsTouched();
+    component.onSubmit();
+
+    expect(component.form.controls.name.hasError('required')).toBe(true);
+    expect(component.errorFor('name')).toBe('Name is required');
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
   it('shows a plain-language error for a duplicate email', () => {
     const email = component.form.controls.email;
     email.setValue('dupe@example.com');

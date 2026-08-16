@@ -155,5 +155,19 @@ describe('UsersStateService', () => {
       expect(service.pendingDeletion()?.id).toBe(2);
       expect(service.userCount()).toBe(0);
     });
+
+    it('does not reuse the id of a pending-deleted user when adding, then undoing', () => {
+      // Regression for the id-collision bug: deleting user 2 removes it from the
+      // list, so a max-based id would hand id 2 to the new user and clash once
+      // Undo restores the original 2. The monotonic counter must avoid that.
+      service.deleteUser(2); // list is now [1], user 2 is pending
+      service.addUser({ name: 'New', email: 'new@example.com' });
+      service.undoDelete(); // brings user 2 back
+
+      const ids = service.users().map((u) => u.id);
+      expect(service.userCount()).toBe(3);
+      expect(new Set(ids).size).toBe(3); // every id is unique
+      expect(ids).toContain(2); // the restored user is present
+    });
   });
 });
